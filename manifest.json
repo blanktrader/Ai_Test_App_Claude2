@@ -1,0 +1,8 @@
+{
+  "name": "Campus Guild",
+  "short_name": "Guild",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0ea5e9"
+}
