@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#F8FAFC" />
+    <title>Choose your codename</title>
+    <link rel="stylesheet" href="global.css" />
+    <link rel="stylesheet" href="onboarding.css" />
+    <script src="onboarding.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell" id="appShell">
+      <header>
+        <div class="progress">
+          <span class="progress-segment is-active"></span>
+          <span class="progress-segment"></span>
+          <span class="progress-segment"></span>
+        </div>
+        <p class="hud-label" id="stepLabel">[ STEP 1 OF 3 • IDENTITY ]</p>
+        <button
+          class="back-button"
+          id="backButton"
+          type="button"
+          aria-label="Back"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+      </header>
+
+      <form class="step" id="codenameForm" novalidate>
+        <h1 class="step-title">Choose your codename</h1>
+        <p class="step-subtitle">How other students will see you on campus</p>
+        <div class="field slant">
+          <input
+            class="field-input"
+            id="codenameInput"
+            placeholder="Alex"
+            maxlength="16"
+            autocomplete="off"
+            autocapitalize="words"
+            spellcheck="false"
+            enterkeyhint="go"
+            aria-label="Codename"
+            aria-describedby="codenameError"
+          />
+          <button
+            class="dice-button"
+            id="diceButton"
+            type="button"
+            aria-label="Random codename"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 2.8l8 4.4v9.6l-8 4.4-8-4.4V7.2zM4 7.2l8 4.4 8-4.4M12 11.6v9.6"
+              />
+              <g fill="currentColor">
+                <circle cx="12" cy="6.6" r=".7" />
+                <circle cx="8.3" cy="14.6" r=".7" />
+                <circle cx="15.7" cy="14.6" r=".7" />
+              </g>
+            </svg>
+          </button>
+        </div>
+        <div class="field-meta">
+          <p class="field-error" id="codenameError" role="alert"></p>
+          <p class="field-counter" id="codenameCounter">0/16</p>
+        </div>
+        <button class="cta-button slant"><span>CONTINUE &gt;</span></button>
+      </form>
+
+      <section class="step" hidden>
+        <button class="cta-button slant step-next" type="button">
+          <span>CONTINUE &gt;</span>
+        </button>
+      </section>
+
+      <section class="step" hidden></section>
+    </main>
+  </body>
+</html>

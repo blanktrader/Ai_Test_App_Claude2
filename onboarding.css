@@ -1,0 +1,73 @@
+.field {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 56px;
+  background: #fff;
+  border: 1.5px solid var(--sky);
+  border-radius: 3px;
+  box-shadow: 0 6px 18px -8px rgba(14, 165, 233, 0.4);
+}
+
+.field:focus-within {
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22);
+}
+
+.field.is-invalid {
+  border-color: var(--danger);
+}
+
+.field-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px 0 20px;
+  font: 500 clamp(16px, 4.8vw, 18px) var(--font-display);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  caret-color: var(--sky);
+  background: none;
+  border: 0;
+  outline: 0;
+}
+
+.field-input::placeholder {
+  color: #94a3b8;
+}
+
+.dice-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 6px;
+  color: var(--muted);
+}
+
+.dice-button:hover {
+  color: var(--sky);
+}
+
+.field-meta {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  min-height: 36px;
+  margin: 10px 0 8px;
+  font-size: 12px;
+  text-align: left;
+}
+
+.field-error {
+  color: var(--danger);
+}
+
+.field-counter {
+  flex: none;
+  color: var(--muted);
+}
+
+.step-next {
+  margin-top: auto;
+}
