@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#F8FAFC" />
+    <title>Create your character</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Plus+Jakarta+Sans&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="step2.css" />
+    <script src="avatar.js" defer></script>
+    <script src="step2.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <div class="progress">
+          <span class="progress-segment is-active"></span>
+          <span class="progress-segment is-active"></span>
+          <span class="progress-segment"></span>
+        </div>
+        <p class="hud-label">[ STEP 2 OF 3 • CHARACTER CREATION ]</p>
+        <a class="back-button" href="index.html" aria-label="Back">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </a>
+      </header>
+
+      <section class="step">
+        <div class="avatar-stage slant">
+          <div class="hud-frame">
+            <svg
+              class="avatar-art"
+              id="avatarArt"
+              viewBox="0 0 200 240"
+              role="img"
+              aria-label="Your avatar"
+            ></svg>
+          </div>
+          <button class="randomize-button" id="randomizeButton" type="button">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 2.8l8 4.4v9.6l-8 4.4-8-4.4V7.2zM4 7.2l8 4.4 8-4.4M12 11.6v9.6"
+              />
+              <g fill="currentColor">
+                <circle cx="12" cy="6.6" r=".7" />
+                <circle cx="8.3" cy="14.6" r=".7" />
+                <circle cx="15.7" cy="14.6" r=".7" />
+              </g>
+            </svg>
+            RANDOMIZE
+          </button>
+        </div>
+        <div id="partControls">
+          <div class="part-tabs"></div>
+          <div class="part-options"></div>
+          <div class="part-swatches"></div>
+        </div>
+        <button class="cta-button slant" id="continueButton" type="button">
+          <span>CONTINUE &gt;</span>
+        </button>
+      </section>
+    </main>
+  </body>
+</html>

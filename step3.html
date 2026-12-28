@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#F8FAFC" />
+    <title>Pick your skill tags</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Plus+Jakarta+Sans&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="step3.css" />
+    <script src="step3.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <div class="progress">
+          <span class="progress-segment is-active"></span>
+          <span class="progress-segment is-active"></span>
+          <span class="progress-segment is-active"></span>
+        </div>
+        <p class="hud-label">[ STEP 3 OF 3 • SKILL TAGS ]</p>
+        <a class="back-button" href="step2.html" aria-label="Back">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </a>
+      </header>
+
+      <section class="step">
+        <h1 class="step-title">Pick your skill tags</h1>
+        <p class="step-subtitle">Choose 3 to 5 that show what you're good at</p>
+        <div
+          class="tag-list"
+          id="tagList"
+          role="group"
+          aria-label="Skill tags"
+        ></div>
+        <div class="field-meta">
+          <p class="field-error" id="tagError" role="alert"></p>
+          <p class="field-counter" id="tagCounter">0/5</p>
+        </div>
+        <button class="cta-button slant" id="finishButton" type="button">
+          <span>FINISH &gt;</span>
+        </button>
+      </section>
+    </main>
+  </body>
+</html>

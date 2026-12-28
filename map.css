@@ -1,0 +1,349 @@
+/* Reuses the shared theme, HUD cards, hex avatar, slanted buttons and bottom nav from quests.css */
+body {
+  overflow-x: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.radar-shell {
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom));
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+.radar-header {
+  padding: calc(20px + env(safe-area-inset-top)) 16px 14px;
+}
+
+/* Cards float over the map's top and bottom edges */
+.compass-card,
+.partner-card {
+  z-index: 2;
+  margin: 0 16px;
+}
+
+.compass-card {
+  margin-top: 14px;
+  margin-bottom: 0;
+}
+
+.partner-card {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.compass-dial {
+  width: 64px;
+  height: 64px;
+}
+
+.dial-ring {
+  fill: #fff;
+  stroke: #cbd5e1;
+  stroke-width: 1;
+}
+
+.dial-ring-inner {
+  fill: none;
+  stroke-dasharray: 2 3;
+}
+
+.dial-tick {
+  fill: #94a3b8;
+}
+
+.dial-arrow {
+  fill: var(--sky);
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(14, 165, 233, 0.9));
+  transition: transform 0.25s ease;
+}
+
+.target-distance {
+  font: 700 clamp(16px, 5.4vw, 20px) / 1.15 var(--font-body);
+}
+
+.target-quest {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.target-quest span {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.partner-name {
+  font: 700 14px var(--font-body);
+}
+
+.partner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.partner-actions .accept-button {
+  flex: 1 1 140px;
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+.comms-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font: 700 12px var(--font-body);
+  letter-spacing: 0.03em;
+  color: var(--sky);
+  text-decoration: none;
+  background: #fff;
+  border: 1.5px solid var(--sky-soft);
+  border-radius: 3px;
+}
+
+.button-label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Radar map: sits under both cards, scales to fill the space between them */
+.radar-map {
+  position: relative;
+  flex: 1;
+  min-height: min(100vw, 480px);
+  margin: -18px 0;
+  overflow: hidden;
+  background: #eaf0f6;
+}
+
+.radar-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map-land {
+  fill: #eaf0f6;
+}
+
+.park {
+  fill: #dcebd6;
+  stroke: #dcebd6;
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+
+.road-casing,
+.road-fill,
+.walkway,
+.route,
+.chevron {
+  fill: none;
+}
+
+.road-casing {
+  stroke: #d3dde8;
+  stroke-width: 18;
+}
+
+.road-fill {
+  stroke: #f8fafc;
+  stroke-width: 12;
+}
+
+.walkway {
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.building {
+  fill: #f7ebd5;
+  stroke: #e4d0a8;
+  stroke-width: 1.2;
+}
+
+.map-label {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+
+.map-label-you {
+  fill: var(--sky);
+}
+
+.radar-fill {
+  fill: rgba(14, 165, 233, 0.03);
+}
+
+.radar-ring {
+  fill: none;
+  stroke: #8cc4e6;
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.compass-mark {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--muted);
+}
+
+.route {
+  stroke: var(--sky);
+  stroke-width: 3;
+  stroke-dasharray: 0.1 7;
+  stroke-linecap: round;
+}
+
+.chevron {
+  stroke: var(--sky);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.you-halo {
+  fill: rgba(14, 165, 233, 0.16);
+}
+
+.you-arrow {
+  fill: var(--sky);
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(14, 165, 233, 0.8));
+}
+
+.pin-target {
+  color: var(--orange);
+  filter: drop-shadow(0 0 5px rgba(249, 115, 22, 0.8));
+}
+
+.pin-muted {
+  color: #fdba74;
+}
+
+.pin-shadow {
+  fill: rgba(249, 115, 22, 0.3);
+}
+
+.pin-chip {
+  fill: #fff;
+  stroke: #fed7aa;
+}
+
+.chip-label {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: #ea8a3d;
+}
+
+.chip-label-target {
+  font-size: 9.5px;
+  fill: var(--orange-ink);
+}
+
+.signal-status {
+  font: 500 9px var(--font-display);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.board-link {
+  display: none;
+  align-items: center;
+  min-height: 44px;
+  font: 700 12px var(--font-body);
+  letter-spacing: 0.04em;
+  color: var(--sky);
+  text-decoration: none;
+}
+
+.partner-quest {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* No active quest: hide everything that needs a target */
+.is-idle
+  :is(
+    .quest-target,
+    .partner-card,
+    .radar-tools,
+    .pin-group,
+    .target-quest,
+    .quest-timer,
+    .signal-status
+  ) {
+  display: none;
+}
+
+.is-idle .board-link {
+  display: flex;
+}
+
+.pin-group.is-target {
+  display: none;
+}
+
+/* Compass permission + indoor-testing pills */
+.radar-tools {
+  position: absolute;
+  bottom: 26px;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+
+.tool-button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+}
+
+.tool-pill {
+  padding: 5px 10px;
+  font: 700 9px var(--font-display);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--grid);
+  border-radius: 999px;
+}
+
+.tool-accent .tool-pill {
+  color: var(--sky);
+  border-color: var(--sky-soft);
+}

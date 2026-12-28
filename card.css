@@ -1,0 +1,95 @@
+.hud-label {
+  text-wrap: balance;
+}
+
+.guild-card {
+  --skew: 0deg;
+  width: 100%;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  padding: 20px 16px 0;
+}
+
+.card-body .avatar-stage {
+  --stage-height: clamp(150px, 24dvh, 210px);
+}
+
+.card-badge {
+  font: 500 10px var(--font-display);
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.card-name {
+  font: 700 clamp(18px, 6vw, 24px) / 1.2 var(--font-display);
+  letter-spacing: 0.06em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.card-rank {
+  font: 500 11px var(--font-display);
+  letter-spacing: 0.14em;
+  color: var(--sky);
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  padding: 0;
+  list-style: none;
+}
+
+.card-tag {
+  padding: 6px 8px;
+  font: 500 10px var(--font-display);
+  letter-spacing: 0.08em;
+  color: var(--sky);
+  background: #e0f2fe;
+  border-radius: 2px;
+}
+
+.card-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-self: stretch;
+  padding: 0;
+  margin: 8px -16px 0;
+  list-style: none;
+  background: #f1f9fe;
+  border-top: 1px solid var(--grid);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 4px;
+  text-align: center;
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--grid);
+}
+
+.stat-value {
+  font: 700 13px var(--font-display);
+}
+
+.stat-label {
+  font: 500 9px var(--font-display);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.cta-button {
+  margin-top: 28px;
+  font-size: clamp(12px, 3.8vw, 14px);
+}

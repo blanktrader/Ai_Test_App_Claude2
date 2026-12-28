@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#F8FAFC" />
+    <title>Waypoint Radar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
+    />
+    <link rel="stylesheet" href="quests.css" />
+    <link rel="stylesheet" href="map.css" />
+    <script src="avatar.js" defer></script>
+    <script src="map.js" defer></script>
+  </head>
+  <body>
+    <main class="radar-shell" id="radarShell">
+      <header class="board-header radar-header">
+        <h1 class="board-title">WAYPOINT RADAR</h1>
+        <p class="board-subtitle">MONTMORENCY SECTOR</p>
+      </header>
+
+      <section class="quest-card compass-card" aria-label="Active target">
+        <div class="hud-frame quest-body">
+          <svg class="compass-dial" viewBox="-32 -32 64 64" aria-hidden="true">
+            <circle class="dial-ring" r="28" />
+            <circle class="dial-ring dial-ring-inner" r="21" />
+            <path
+              class="dial-tick"
+              d="M0 -31l3 6h-6zM31 0l-6 3v-6zM0 31l-3-6h6zM-31 0l6-3v6z"
+            />
+            <path
+              class="dial-arrow"
+              id="dialArrow"
+              d="M0 -17L11 13L0 7L-11 13Z"
+            />
+          </svg>
+          <div class="quest-info">
+            <p class="target-distance" id="targetDistance">—</p>
+            <p class="target-quest">
+              <span>ACTIVE TARGET:</span> <strong id="targetTitle"></strong>
+            </p>
+            <p class="quest-timer" id="targetTimer">
+              <svg
+                viewBox="0 0 24 24"
+                width="12"
+                height="12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              <span id="timerText"></span>
+            </p>
+            <p class="signal-status" id="signalStatus">ACQUIRING GPS…</p>
+            <a class="board-link" href="quests.html"
+              >GO TO THE GUILD BOARD &gt;</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="radar-map" aria-label="Campus radar">
+        <svg
+          class="radar-svg"
+          viewBox="0 0 400 400"
+          preserveAspectRatio="xMidYMid slice"
+          role="img"
+          aria-label="Campus radar map of Collège Montmorency"
+        >
+          <defs>
+            <path
+              id="roads"
+              d="M-300 120L700 95M-300 300L700 285M105 -300L88 700M300 -300L315 700M-50 390L450 200"
+            />
+            <g id="pin">
+              <path
+                d="M0 0C-9 -11 -12 -17 -12 -22a12 12 0 1 1 24 0C12 -17 9 -11 0 0Z"
+                fill="currentColor"
+              />
+              <circle cy="-22" r="4.5" fill="#fff" />
+            </g>
+          </defs>
+          <rect class="map-land" x="-300" y="-300" width="1000" height="1000" />
+          <path class="park" d="M107 119L297 114L299 282L105 285Z" />
+          <ellipse class="park" cx="365" cy="150" rx="38" ry="26" />
+          <ellipse class="park" cx="36" cy="352" rx="48" ry="28" />
+          <use href="#roads" class="road-casing" />
+          <use href="#roads" class="road-fill" />
+          <path
+            class="walkway"
+            d="M110 262C150 230 200 270 250 215S290 180 296 150M200 120V282"
+          />
+          <rect class="building" x="22" y="38" width="70" height="50" rx="6" />
+          <text class="map-label" x="57" y="66">BLOC C</text>
+          <rect class="building" x="316" y="36" width="64" height="46" rx="6" />
+          <text class="map-label" x="348" y="63">BLOC B</text>
+          <rect class="building" x="118" y="38" width="74" height="40" rx="6" />
+          <rect
+            class="building"
+            x="214"
+            y="40"
+            width="60"
+            height="30"
+            rx="6"
+            transform="rotate(3 244.0 55.0)"
+          />
+          <rect
+            class="building"
+            x="132"
+            y="126"
+            width="124"
+            height="52"
+            rx="6"
+            transform="rotate(-5 194.0 152.0)"
+          />
+          <text class="map-label" x="168" y="157">BIBLIOTHÈQUE</text>
+          <rect
+            class="building"
+            x="22"
+            y="236"
+            width="68"
+            height="74"
+            rx="6"
+            transform="rotate(-6 56.0 273.0)"
+          />
+          <text class="map-label" x="55" y="292">CAFÉTÉRIA</text>
+          <rect
+            class="building"
+            x="318"
+            y="236"
+            width="66"
+            height="70"
+            rx="6"
+            transform="rotate(4 351.0 271.0)"
+          />
+          <text class="map-label" x="352" y="296">L’AGORA</text>
+          <rect
+            class="building"
+            x="150"
+            y="312"
+            width="110"
+            height="44"
+            rx="6"
+            transform="rotate(-2 205.0 334.0)"
+          />
+          <text class="map-label" x="205" y="338">BLOC A</text>
+          <circle class="radar-fill" cx="200" cy="215" r="150" />
+          <circle class="radar-ring" cx="200" cy="215" r="60" />
+          <circle class="radar-ring" cx="200" cy="215" r="105" />
+          <circle class="radar-ring" cx="200" cy="215" r="150" />
+          <text class="compass-mark" x="200" y="74">N</text>
+          <text class="compass-mark" x="200" y="366">S</text>
+          <text class="compass-mark" x="62" y="219">W</text>
+          <text class="compass-mark" x="338" y="219">E</text>
+          <g class="pin-group" data-landmark="Cafétéria">
+            <use
+              href="#pin"
+              class="pin pin-muted"
+              transform="translate(46 262) scale(0.7)"
+            />
+            <rect
+              class="pin-chip"
+              x="60"
+              y="247"
+              width="34"
+              height="15"
+              rx="4"
+            />
+            <text class="chip-label" x="77" y="257.5" data-distance>—</text>
+          </g>
+          <g class="pin-group" data-landmark="L'Agora">
+            <use
+              href="#pin"
+              class="pin pin-muted"
+              transform="translate(332 260) scale(0.7)"
+            />
+            <rect
+              class="pin-chip"
+              x="342"
+              y="245"
+              width="34"
+              height="15"
+              rx="4"
+            />
+            <text class="chip-label" x="359" y="255.5" data-distance>—</text>
+          </g>
+          <path
+            class="route quest-target"
+            id="routeLine"
+            d="M203 246L232 154"
+          />
+          <path
+            class="chevron quest-target"
+            id="routeChevron"
+            d="M-5 3L0 -3L5 3"
+          />
+          <g class="you-marker" transform="translate(205 262)">
+            <circle class="you-halo" r="24" />
+            <circle class="you-halo" r="15" />
+            <path
+              class="you-arrow"
+              d="M0 -11L9 9L0 4L-9 9Z"
+              transform="rotate(-12)"
+            />
+          </g>
+          <text class="map-label map-label-you" x="205" y="293">YOU</text>
+          <g class="quest-target" id="targetPin" transform="translate(232 158)">
+            <ellipse class="pin-shadow" rx="11" ry="4" />
+            <use href="#pin" class="pin pin-target" transform="scale(1.15)" />
+            <g id="pinCallout">
+              <rect
+                class="pin-chip pin-chip-target"
+                id="pinChip"
+                x="18"
+                y="-34"
+                width="92"
+                height="18"
+                rx="5"
+              />
+              <text
+                class="chip-label chip-label-target"
+                id="pinLabel"
+                x="64"
+                y="-21.5"
+              ></text>
+            </g>
+          </g>
+        </svg>
+        <div class="radar-tools">
+          <button
+            class="tool-button tool-accent"
+            id="compassButton"
+            type="button"
+            hidden
+          >
+            <span class="tool-pill">ENABLE COMPASS</span>
+          </button>
+          <button class="tool-button" id="simulateButton" type="button">
+            <span class="tool-pill">SIMULATE &lt;15M</span>
+          </button>
+        </div>
+      </section>
+
+      <section
+        class="quest-card partner-card"
+        id="partnerCard"
+        aria-label="Quest partner"
+      >
+        <div class="hud-frame quest-body">
+          <div class="hex-avatar">
+            <svg
+              class="hex-art"
+              id="partnerArt"
+              viewBox="25 15 150 150"
+              aria-hidden="true"
+            ></svg>
+          </div>
+          <div class="quest-info">
+            <p class="partner-name" id="partnerName"></p>
+            <p class="tag-chip partner-quest" id="partnerQuest"></p>
+            <div class="partner-actions">
+              <a class="comms-button slant" href="chat.html">
+                <span class="button-label">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 5h16v11H9l-5 4z" />
+                  </svg>
+                  COMMS
+                </span>
+              </a>
+              <button
+                class="accept-button slant"
+                id="arrivedButton"
+                type="button"
+                disabled
+              >
+                <span class="button-label">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M8 12.5l3 3 5-6" />
+                  </svg>
+                  ARRIVED / COMPLETE
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main">
+      <a class="nav-item" href="card.html">
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+        </svg>
+        Profile
+      </a>
+      <a class="nav-item" href="quests.html">
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h6M9 16h6" />
+        </svg>
+        Quests
+      </a>
+      <a class="nav-item is-active" href="map.html" aria-current="page">
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M16 8l-2 6-6 2 2-6z" />
+        </svg>
+        Map/Radar
+      </a>
+      <a class="nav-item" href="chat.html">
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 5h16v11H9l-5 4z" />
+        </svg>
+        Chat
+      </a>
+    </nav>
+  </body>
+</html>

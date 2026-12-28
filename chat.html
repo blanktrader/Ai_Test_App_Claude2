@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#F8FAFC" />
+    <title>Party Comms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
+    />
+    <link rel="stylesheet" href="quests.css" />
+    <link rel="stylesheet" href="chat.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="partnerAvatar" viewBox="25 15 150 150">
+        <path
+          d="M46 96C40 48 70 24 100 24S160 48 154 96L160 190C140 200 60 200 40 190Z"
+          fill="#1E293B"
+        />
+        <path d="M88 146H112V180H88Z" fill="#F2BFA3" />
+        <path
+          d="M30 240C30 196 52 172 100 168S170 196 170 240Z"
+          fill="#0EA5E9"
+        />
+        <path d="M72 170Q100 200 128 170Z" fill="#F2BFA3" />
+        <path
+          d="M68 172Q100 206 132 172"
+          fill="none"
+          stroke="#000"
+          stroke-width="9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          opacity=".18"
+        />
+        <path
+          d="M92 194V214M108 194V214"
+          fill="none"
+          stroke="#fff"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path d="M68 224H132L138 240H62Z" fill="#000" opacity=".14" />
+        <circle cx="54" cy="106" r="8" fill="#FFE0CC" />
+        <g transform="translate(200 0) scale(-1 1)">
+          <circle cx="54" cy="106" r="8" fill="#FFE0CC" />
+        </g>
+        <path
+          d="M54 98C54 62 74 44 100 44C126 44 146 62 146 98C146 128 124 156 100 162C76 156 54 128 54 98Z"
+          fill="#FFE0CC"
+        />
+        <ellipse
+          cx="70"
+          cy="128"
+          rx="9"
+          ry="4.5"
+          fill="#FDA4AF"
+          opacity=".55"
+        />
+        <path
+          d="M66 92Q78 85 90 90"
+          fill="none"
+          stroke="#334155"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <g transform="translate(200 0) scale(-1 1)">
+          <ellipse
+            cx="70"
+            cy="128"
+            rx="9"
+            ry="4.5"
+            fill="#FDA4AF"
+            opacity=".55"
+          />
+          <path
+            d="M66 92Q78 85 90 90"
+            fill="none"
+            stroke="#334155"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </g>
+        <path
+          d="M92 138Q100 144 108 138"
+          fill="none"
+          stroke="#9A3412"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <g transform="translate(78 112)">
+          <ellipse rx="11" ry="13" fill="#fff" />
+          <ellipse cy="1" rx="8" ry="11" fill="#0EA5E9" />
+          <ellipse cy="2" rx="4.5" ry="6" fill="#0F172A" />
+          <circle cx="-3" cy="-4" r="2.8" fill="#fff" />
+          <path
+            d="M-12 -6Q0 -17 12 -6"
+            fill="none"
+            stroke="#0F172A"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </g>
+        <g transform="translate(200 0) scale(-1 1)">
+          <g transform="translate(78 112)">
+            <ellipse rx="11" ry="13" fill="#fff" />
+            <ellipse cy="1" rx="8" ry="11" fill="#0EA5E9" />
+            <ellipse cy="2" rx="4.5" ry="6" fill="#0F172A" />
+            <circle cx="-3" cy="-4" r="2.8" fill="#fff" />
+            <path
+              d="M-12 -6Q0 -17 12 -6"
+              fill="none"
+              stroke="#0F172A"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </g>
+        </g>
+        <path
+          d="M50 100C44 52 68 28 100 28C134 28 158 52 150 100C146 84 140 74 130 68C122 80 108 82 98 70C90 82 74 80 66 66C58 74 52 86 50 100Z"
+          fill="#1E293B"
+        />
+        <path
+          d="M72 44Q100 32 128 44"
+          fill="none"
+          stroke="#fff"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          opacity=".3"
+        />
+        <path d="M50 100L44 178C52 186 64 182 66 172L62 104Z" fill="#1E293B" />
+        <g transform="translate(200 0) scale(-1 1)">
+          <path
+            d="M50 100L44 178C52 186 64 182 66 172L62 104Z"
+            fill="#1E293B"
+          />
+        </g>
+        <path
+          d="M112 54L130 68M114 68L130 52"
+          fill="none"
+          stroke="#0EA5E9"
+          stroke-width="4.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+
+    <main class="app-shell chat-shell">
+      <header class="comms-header">
+        <h1 class="board-title">PARTY COMMS</h1>
+        <nav class="filter-tabs" aria-label="Comms">
+          <button class="filter-tab slant is-active" type="button">
+            <span>ACTIVE QUEST [1]</span>
+          </button>
+          <button class="filter-tab slant" type="button">
+            <span>GUILD FRIENDS [14]</span>
+          </button>
+        </nav>
+        <div class="quest-banner">
+          <svg
+            class="banner-icon"
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
+          </svg>
+          <div class="banner-info">
+            <p class="banner-title">Need USB-C Charger (1 Hr)</p>
+            <p class="banner-timer">EXP: 45m</p>
+          </div>
+          <a class="waypoint-link" href="map.html"
+            ><span class="waypoint-pill">WAYPOINT &gt;</span></a
+          >
+        </div>
+      </header>
+
+      <section class="chat-timeline" aria-label="Conversation">
+        <p class="timeline-stamp">TODAY • 2:14 PM</p>
+        <article class="message message-partner">
+          <div class="hex-avatar">
+            <svg class="hex-art" aria-hidden="true">
+              <use href="#partnerAvatar" />
+            </svg>
+          </div>
+          <div class="message-body">
+            <p class="message-bubble">
+              Hi! I'm on Library 2F, by the study pods. Still stuck without a
+              charger.
+            </p>
+            <time class="message-time">2:14 PM</time>
+          </div>
+        </article>
+        <article class="message message-user">
+          <div class="message-body">
+            <p class="message-bubble">
+              On my way! I've got a USB-C cable and a power brick.
+            </p>
+            <time class="message-time">2:15 PM</time>
+          </div>
+        </article>
+        <article class="message message-partner">
+          <div class="hex-avatar">
+            <svg class="hex-art" aria-hidden="true">
+              <use href="#partnerAvatar" />
+            </svg>
+          </div>
+          <div class="message-body">
+            <p class="message-bubble">
+              You're a lifesaver. Iced coffee is on me.
+            </p>
+            <time class="message-time">2:15 PM</time>
+          </div>
+        </article>
+        <p class="system-alert">[SYSTEM: Partner entered 50m sector]</p>
+        <article class="message message-partner">
+          <div class="hex-avatar">
+            <svg class="hex-art" aria-hidden="true">
+              <use href="#partnerAvatar" />
+            </svg>
+          </div>
+          <div class="message-body">
+            <p class="message-bubble">I see you! Wave when you get close.</p>
+            <time class="message-time">2:19 PM</time>
+          </div>
+        </article>
+        <article class="message message-user">
+          <div class="message-body">
+            <p class="message-bubble">Almost there, 2 mins.</p>
+            <time class="message-time">2:20 PM</time>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div class="comms-dock">
+      <div class="quick-chips" aria-label="Quick comms">
+        <button class="quick-chip slant" type="button">
+          <span>On my way!</span>
+        </button>
+        <button class="quick-chip slant" type="button">
+          <span>At meetup spot</span>
+        </button>
+        <button class="quick-chip slant" type="button">
+          <span>5 mins late</span>
+        </button>
+      </div>
+      <div class="composer">
+        <input
+          class="composer-input"
+          placeholder="Message your partner"
+          aria-label="Message"
+          autocomplete="off"
+        />
+        <button class="send-button slant" type="button" aria-label="Send">
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Main">
+      <a class="nav-item" href="card.html">
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+        </svg>
+        Profile
+      </a>
+      <a class="nav-item" href="quests.html">
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h6M9 16h6" />
+        </svg>
+        Quests
+      </a>
+      <a class="nav-item" href="map.html">
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M16 8l-2 6-6 2 2-6z" />
+        </svg>
+        Map/Radar
+      </a>
+      <a class="nav-item is-active" href="chat.html" aria-current="page">
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 5h16v11H9l-5 4z" />
+        </svg>
+        Chat
+      </a>
+    </nav>
+  </body>
+</html>

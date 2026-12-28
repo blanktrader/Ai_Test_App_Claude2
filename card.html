@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#F8FAFC" />
+    <title>Your Guild Card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Plus+Jakarta+Sans&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="card.css" />
+    <script src="avatar.js" defer></script>
+    <script src="card.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <div class="progress">
+          <span class="progress-segment is-active"></span>
+          <span class="progress-segment is-active"></span>
+          <span class="progress-segment is-active"></span>
+        </div>
+        <p class="hud-label">[ INITIALIZATION COMPLETE • GUILD CARD ISSUED ]</p>
+        <a class="back-button" href="step3.html" aria-label="Back">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </a>
+      </header>
+
+      <section class="step">
+        <article class="guild-card slant" aria-label="Guild ID card">
+          <div class="hud-frame card-body">
+            <p class="card-badge">CAMPUS GUILD • MEMBER ID</p>
+            <div class="avatar-stage">
+              <div class="hud-frame">
+                <svg
+                  class="avatar-art"
+                  id="portraitArt"
+                  viewBox="0 0 200 240"
+                  role="img"
+                  aria-label="Your avatar"
+                ></svg>
+              </div>
+            </div>
+            <h1 class="card-name" id="cardName"></h1>
+            <p class="card-rank" id="cardRank"></p>
+            <ul class="card-tags" id="cardTags"></ul>
+            <ul class="card-stats">
+              <li class="stat">
+                <strong class="stat-value" id="cardXp">0</strong>
+                <span class="stat-label">XP</span>
+              </li>
+              <li class="stat">
+                <strong class="stat-value">100%</strong>
+                <span class="stat-label">RELIABLE</span>
+              </li>
+              <li class="stat">
+                <strong class="stat-value">ACTIVE</strong>
+                <span class="stat-label">CAMPUS ACCESS</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+        <a class="cta-button slant" href="quests.html"
+          ><span>ENTER GUILD BOARD &gt;</span></a
+        >
+      </section>
+    </main>
+  </body>
+</html>

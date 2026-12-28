@@ -1,0 +1,41 @@
+.step {
+  justify-content: flex-start;
+  padding-top: 6dvh;
+}
+
+.step-subtitle {
+  margin-bottom: 28px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.tag-chip {
+  height: 44px;
+  padding: 0 16px;
+  font: 500 12px var(--font-display);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: #fff;
+  border: 1.5px solid var(--grid);
+  border-radius: 3px;
+}
+
+.tag-chip.is-active {
+  color: #fff;
+  background: var(--sky);
+  border-color: var(--sky);
+}
+
+.field-meta {
+  margin-top: 16px;
+  margin-bottom: 20px;
+}
+
+.step > .cta-button {
+  margin-top: auto;
+}

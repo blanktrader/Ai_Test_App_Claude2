@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#F8FAFC" />
+    <title>Guild Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
+    />
+    <link rel="stylesheet" href="quests.css" />
+    <script src="avatar.js" defer></script>
+    <script src="quests.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="board-header">
+        <h1 class="board-title">GUILD BOARD</h1>
+        <p class="board-subtitle" id="boardSubtitle">
+          CAMPUS SECTOR • ACTIVE QUESTS
+        </p>
+      </header>
+
+      <nav class="filter-tabs" aria-label="Quest filters">
+        <button class="filter-tab slant" data-filter="all" type="button">
+          <span></span>
+        </button>
+        <button class="filter-tab slant" data-filter="matched" type="button">
+          <span></span>
+        </button>
+        <button class="filter-tab slant" data-filter="active" type="button">
+          <span></span>
+        </button>
+      </nav>
+      <p class="board-notice" id="boardNotice" role="alert" hidden></p>
+
+      <section class="quest-feed" id="questFeed" aria-live="polite"></section>
+      <p class="empty-state" id="emptyState" hidden>No quests here yet.</p>
+    </main>
+
+    <div class="fab-glow">
+      <button
+        class="post-fab"
+        id="postButton"
+        type="button"
+        aria-label="Post quest"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="30"
+          height="30"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        <span>POST QUEST</span>
+      </button>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Main">
+      <a class="nav-item" href="card.html">
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+        </svg>
+        Profile
+      </a>
+      <a class="nav-item is-active" href="quests.html" aria-current="page">
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h6M9 16h6" />
+        </svg>
+        Quests
+      </a>
+      <a class="nav-item" href="map.html">
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M16 8l-2 6-6 2 2-6z" />
+        </svg>
+        Map/Radar
+      </a>
+      <a class="nav-item" href="chat.html">
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 5h16v11H9l-5 4z" />
+        </svg>
+        Chat
+      </a>
+    </nav>
+
+    <dialog class="post-modal" id="postDialog" aria-labelledby="postHeading">
+      <form class="hud-frame post-form" id="postForm" novalidate>
+        <h2 class="post-heading" id="postHeading">POST QUEST</h2>
+        <label class="post-field">
+          <span>Quest Title</span>
+          <input
+            name="title"
+            maxlength="40"
+            placeholder="Need a USB-C charger"
+            autocomplete="off"
+          />
+        </label>
+        <label class="post-field">
+          <span>Reward</span>
+          <input
+            name="reward"
+            maxlength="40"
+            placeholder="Free Coffee, +150 XP"
+            autocomplete="off"
+          />
+        </label>
+        <label class="post-field">
+          <span>Location</span>
+          <select name="place" id="postLocation"></select>
+        </label>
+        <p class="post-error" id="postError" role="alert"></p>
+        <div class="post-actions">
+          <button class="cancel-button" id="cancelPost" type="button">
+            CANCEL
+          </button>
+          <button class="accept-button slant"><span>POST &gt;</span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="questTemplate">
+      <article class="quest-card">
+        <div class="hud-frame quest-body">
+          <div class="quest-poster">
+            <div class="hex-avatar">
+              <svg
+                class="hex-art"
+                viewBox="25 15 150 150"
+                aria-hidden="true"
+              ></svg>
+            </div>
+            <span class="creator-pill"></span>
+          </div>
+          <div class="quest-info">
+            <div class="quest-heading">
+              <h2 class="quest-title"></h2>
+              <p class="quest-timer">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="12"
+                  height="12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <span></span>
+              </p>
+            </div>
+            <p class="quest-place">
+              <svg
+                viewBox="0 0 24 24"
+                width="12"
+                height="12"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12zm0-9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"
+                />
+              </svg>
+              <span></span>
+            </p>
+            <p class="quest-reward"></p>
+            <ul class="quest-tags"></ul>
+          </div>
+          <button class="accept-button slant" type="button">
+            <span></span>
+          </button>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>

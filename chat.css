@@ -1,0 +1,248 @@
+/* Reuses the shared theme, tabs, hex avatar and bottom nav from quests.css */
+:root {
+  --dock-height: 124px;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.chat-shell {
+  padding: 0 16px
+    calc(
+      var(--nav-height) + var(--dock-height) + 16px +
+        env(safe-area-inset-bottom)
+    );
+  overflow-x: visible;
+}
+
+/* Pinned header: title, tabs, active-quest banner */
+.comms-header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  padding: calc(16px + env(safe-area-inset-top)) 16px 12px;
+  margin: 0 -16px;
+  text-align: center;
+  background: rgba(248, 250, 252, 0.94);
+  border-bottom: 1px solid var(--grid);
+  backdrop-filter: blur(6px);
+}
+
+.comms-header .filter-tabs {
+  margin: 14px 6px 12px;
+}
+
+.quest-banner {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 2px 4px 2px 12px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--sky-soft);
+  border-left: 3px solid var(--sky);
+  border-radius: 3px;
+}
+
+.banner-icon {
+  flex: none;
+  color: var(--sky);
+}
+
+.banner-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.banner-title {
+  overflow: hidden;
+  font: 700 13px var(--font-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.banner-timer {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+.waypoint-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  text-decoration: none;
+}
+
+.waypoint-pill {
+  padding: 5px 12px;
+  font: 700 10px var(--font-display);
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: var(--sky);
+  border-radius: 999px;
+  box-shadow: 0 4px 10px -4px rgba(14, 165, 233, 0.8);
+}
+
+/* Timeline */
+.chat-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 4px 0;
+}
+
+.timeline-stamp {
+  font: 500 10px var(--font-display);
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: var(--muted);
+}
+
+.message {
+  display: flex;
+  gap: 8px;
+  max-width: 86%;
+}
+
+.message-user {
+  align-self: flex-end;
+}
+
+.message .hex-avatar {
+  flex: none;
+  align-self: flex-start;
+  width: 40px;
+}
+
+.message-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.message-user .message-body {
+  align-items: flex-end;
+}
+
+.message-bubble {
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.message-partner .message-bubble {
+  background: #fff;
+  border: 1.5px solid var(--sky-soft);
+  border-radius: 2px 14px 14px 14px;
+}
+
+.message-user .message-bubble {
+  color: #fff;
+  background: var(--sky);
+  border-radius: 14px 2px 14px 14px;
+  box-shadow: 0 6px 14px -8px rgba(14, 165, 233, 0.8);
+}
+
+.message-time {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.system-alert {
+  align-self: center;
+  padding: 6px 12px;
+  font: 500 10px / 1.4 var(--font-display);
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--orange-ink);
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  border-radius: 3px;
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.3);
+}
+
+/* Bottom dock: quick chips + composer, above the nav */
+.comms-dock {
+  position: fixed;
+  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 3;
+  width: 100%;
+  max-width: 480px;
+  padding: 8px 16px 10px;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid var(--grid);
+  transform: translateX(-50%);
+}
+
+.quick-chips {
+  display: flex;
+  gap: 10px;
+  padding: 0 8px 8px;
+  margin: 0 -8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.quick-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.quick-chip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font: 700 12px var(--font-body);
+  color: var(--sky);
+  background: #fff;
+  border: 1.5px solid var(--sky-soft);
+  border-radius: 3px;
+}
+
+.composer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.composer-input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  font-size: 16px;
+  background: #fff;
+  border: 1.5px solid var(--sky-soft);
+  border-radius: 3px;
+}
+
+.composer-input:focus {
+  border-color: var(--sky);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+.send-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 54px;
+  height: 48px;
+  margin-right: 6px;
+  color: #fff;
+  background: var(--sky);
+  border-radius: 3px;
+}
